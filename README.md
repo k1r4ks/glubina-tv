@@ -74,7 +74,7 @@ There are no libraries, only the Android SDK, so the app can also be built witho
 ANDROID_HOME=~/Android/Sdk tools/build-without-gradle.sh
 ```
 
-GitHub builds the APK on every push, see the Actions tab. Pushing a tag like `v1.1.0` creates a release with the APK attached. For updates to install over each other, sign them with one key: create it with `keytool -genkeypair -keystore release.keystore -alias glubina -keyalg RSA -keysize 2048 -validity 12000` and add three repository secrets, `KEYSTORE_BASE64` (the file in base64), `KEYSTORE_PASSWORD` and `KEY_ALIAS`. Never commit the key itself.
+GitHub builds the APK on every push, see the Actions tab. For updates to install over each other, all releases must be signed with one key. Create it with `keytool -genkeypair -keystore release.keystore -alias glubina -keyalg RSA -keysize 2048 -validity 12000` and add three repository secrets, `KEYSTORE_BASE64` (the file in base64), `KEYSTORE_PASSWORD` and `KEY_ALIAS`. After that, pushing a tag like `v1.1.0` creates a release with the APK attached. Never commit the key itself.
 
 ## What is where
 
