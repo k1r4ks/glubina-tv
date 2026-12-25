@@ -1,0 +1,150 @@
+{
+  "language": "en",
+  "start": 2,
+
+  "menu": [
+    {
+      "type": "app",
+      "title": "Browser",
+      "subtitle": "Opens in TV Bro",
+      "icon": "globe",
+      "packages": ["com.phlox.tvwebbrowser"],
+      "slant": -0.27, "spacing": -3, "tilt": -0.6
+    },
+    {
+      "type": "app",
+      "title": "YouTube",
+      "subtitle": "Opens in SmartTube",
+      "icon": "play",
+      "packages": [
+        "org.smarttube.stable", "org.smarttube.beta", "app.smarttube.fdroid",
+        "com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta",
+        "com.google.android.youtube.tv"
+      ],
+      "slant": -0.23
+    },
+    {
+      "type": "folder",
+      "title": "Inputs",
+      "subtitle": "Consoles and everything plugged in",
+      "icon": "hdmi",
+      "layout": "ports",
+      "slant": -0.25, "spacing": 1, "tilt": 0.5,
+      "items": [
+        { "type": "hdmi", "id": "playstation", "title": "PlayStation", "port": 3, "icon": "gamepad" },
+        { "type": "hdmi", "id": "xbox", "title": "Xbox", "port": 2, "icon": "joystick" },
+        { "type": "hdmi", "id": "hdmi", "title": "HDMI", "port": 1, "icon": "hdmi" }
+      ]
+    },
+    {
+      "type": "apps",
+      "title": "Apps",
+      "subtitle": "Everything installed on this TV",
+      "icon": "grid",
+      "slant": -0.22, "spacing": -1, "tilt": -0.3
+    },
+    {
+      "type": "folder",
+      "title": "Settings",
+      "subtitle": "Picture, sound and network",
+      "icon": "gear",
+      "layout": "wheel",
+      "slant": -0.26, "spacing": -1, "tilt": 0.4,
+      "items": [
+        { "type": "settings", "title": "Picture", "subtitle": "Display settings", "icon": "photo", "action": "android.settings.DISPLAY_SETTINGS" },
+        { "type": "settings", "title": "Sound", "subtitle": "Speakers and volume", "icon": "speaker", "action": "android.settings.SOUND_SETTINGS" },
+        { "type": "settings", "title": "Network", "subtitle": "Internet connection", "icon": "globe", "action": "android.settings.WIFI_SETTINGS" },
+        { "type": "settings", "title": "System", "subtitle": "All TV settings", "icon": "gear", "action": "android.settings.SETTINGS" },
+        { "type": "switch", "title": "Menu sounds", "icon": "music", "switch": "sounds" },
+        { "type": "switch", "title": "Light mode", "icon": "bolt", "switch": "light" }
+      ]
+    }
+  ],
+
+  "colors": {
+    "ink": "#030E35",
+    "deep": "#002689",
+    "electric": "#0055FF",
+    "sky": "#60DDFF",
+    "skyDay": "#A6EEFF",
+    "skyNight": "#7CC4FF",
+    "red": "#FF1734",
+    "white": "#FFFFFF",
+    "edge": "#56EDFF",
+    "glow": "#00E0FF",
+    "shadow": "#001C66",
+    "iconInk": "#04105A",
+    "iconAccent": "#00C8FF"
+  },
+
+  "background": {
+    "image": "background/background.webp",
+    "motionMap": "background/motion.webp",
+    "daylight": true,
+    "bubbles": true,
+    "rays": 1.0,
+    "fps": 30
+  },
+  "badge": { "x": 1516.1, "y": 671.8, "width": 131.2, "height": 156.4, "slope": 0.165 },
+
+  "fonts": { "title": "fonts/title.ttf", "text": "fonts/text.ttf", "capitals": true },
+  "clock": { "time": "HH:mm", "weekday": "EEEE", "date": "d MMMM", "moon": true },
+  "hints": true,
+  "speed": 1.0,
+
+  "sounds": {
+    "volume": 0.7,
+    "boot": "sounds/boot.ogg",
+    "move": [
+      "sounds/move0.ogg", "sounds/move1.ogg", "sounds/move2.ogg", "sounds/move3.ogg",
+      "sounds/move4.ogg", "sounds/move5.ogg", "sounds/move6.ogg", "sounds/move7.ogg"
+    ],
+    "ok": "sounds/ok.ogg",
+    "open": "sounds/open.ogg",
+    "back": "sounds/back.ogg",
+    "edge": "sounds/edge.ogg"
+  },
+
+  "text": {
+    "select": "Select",
+    "ok": "Open",
+    "back": "Back",
+    "opening": "Opening",
+    "switching": "Switching to HDMI %d",
+    "loading": "Loading apps",
+    "connected": "device connected",
+    "on": "On",
+    "off": "Off",
+    "notInstalled": "%s is not installed on this TV",
+    "noInput": "HDMI %d was not found. Hold OK to choose another input",
+    "noInputs": "This TV did not report any HDMI inputs",
+    "whichInput": "Which input should “%s” open?",
+    "assigned": "%1$s now opens %2$s",
+    "refused": "The TV refused to open “%s”",
+    "badConfig": "config.json was not used: %s",
+    "lightMode": "The TV could not keep up, light mode is on"
+  },
+
+  "apps": {
+    "com.android.tv.settings": { "hidden": true },
+    "com.android.vending": { "title": "Google Play", "subtitle": "App store", "icon": "shop" },
+    "org.smarttube.stable": { "subtitle": "YouTube without ads", "icon": "play" },
+    "com.teamsmart.videomanager.tv": { "subtitle": "YouTube without ads", "icon": "play" },
+    "com.google.android.youtube.tv": { "title": "YouTube", "icon": "play" },
+    "com.phlox.tvwebbrowser": { "title": "TV Bro", "subtitle": "Web browser", "icon": "globe" },
+    "com.sony.dtv.tvx": { "title": "Live TV", "subtitle": "Channels from the aerial", "icon": "antenna" },
+    "com.youview.poa": { "title": "Catch-up TV", "subtitle": "Live and past programmes", "icon": "tv" },
+    "com.sony.dtv.recapp": { "title": "Recordings", "subtitle": "Recorded programmes", "icon": "record" },
+    "com.sony.dtv.smartmediaapp": { "title": "Media player", "subtitle": "Photos and videos from a USB drive", "icon": "photo" },
+    "com.sony.dtv.osat.music": { "title": "Music", "subtitle": "Albums from a USB drive or phone", "icon": "music" },
+    "com.sony.dtv.livingfit": { "title": "Living Decor", "subtitle": "Pictures and clocks for an idle TV", "icon": "frame" },
+    "com.sony.dtv.timers": { "title": "Timers", "subtitle": "Sleep timer and alarm", "icon": "clock" },
+    "com.sony.dtv.smarthelp": { "title": "Help", "subtitle": "Help for this TV", "icon": "help" },
+    "com.sony.dtv.notificationcenter": { "title": "Notifications", "subtitle": "Messages from the TV", "icon": "bell" },
+    "com.sony.dtv.seeds.iot": { "title": "Smart speaker", "subtitle": "Voice control of the TV", "icon": "speaker" },
+    "com.sony.dtv.voice.guide": { "title": "Voice guide", "subtitle": "Reads the menus aloud", "icon": "voice" },
+    "com.sony.dtv.systemui.quicklauncherlauncher": { "title": "Quick launch", "subtitle": "Sony app panel", "icon": "bolt" },
+    "com.sony.dtv.systemui.quicksettingslauncher": { "title": "Quick settings", "subtitle": "Sony settings panel", "icon": "sliders" },
+    "com.vewd.core.integration.dia": { "title": "Internet", "subtitle": "Sony web browser", "icon": "globe" }
+  }
+}

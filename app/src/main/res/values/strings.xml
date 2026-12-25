@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- everything the launcher says is in assets/config.json, only the name of the app is here -->
+    <string name="app_name">Glubina TV</string>
+</resources>

@@ -1,0 +1,18 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+node_modules/
+
+# never publish signing keys
+*.keystore
+*.jks
+
+# made by preview/build.py
+preview/index.html
+
+# written by install/install.*
+previous-home.txt

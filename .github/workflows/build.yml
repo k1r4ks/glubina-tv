@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to attach the APK to a release
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # Optional. Without a key the APK is signed with a throwaway one and cannot be installed over another build.
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Restore the signing key
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          { echo "KEYSTORE=$RUNNER_TEMP/release.keystore"; echo "KEYSTORE_PASSWORD=$PASSWORD"; echo "KEY_ALIAS=$ALIAS"; } >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        run: |
+          case "$GITHUB_REF" in refs/tags/v*) export VERSION_NAME="${GITHUB_REF_NAME#v}";; esac
+          VERSION_CODE=$((10 + GITHUB_RUN_NUMBER)) bash tools/build-without-gradle.sh
+
+      - name: Build the browser preview
+        run: python3 preview/build.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: glubina-tv
+          path: |
+            build/glubina-tv.apk
+            preview/index.html
+
+      - name: Attach the APK to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/glubina-tv.apk --generate-notes || gh release upload "$GITHUB_REF_NAME" build/glubina-tv.apk --clobber

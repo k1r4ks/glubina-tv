@@ -1,0 +1,20 @@
+{
+  // Comments like this one are allowed.
+  "language": "en",
+  "menu": [
+    { "type": "app", "title": "Films", "subtitle": "Opens in Kodi or VLC", "icon": "tv", "packages": ["org.xbmc.kodi", "org.videolan.vlc"] },
+    { "type": "app", "title": "YouTube", "icon": "play", "packages": ["com.google.android.youtube.tv"] },
+    { "type": "link", "title": "Recipes", "subtitle": "A web page", "icon": "icons/cup.png", "motion": "pop", "url": "https://example.com" },
+    { "type": "apps", "title": "Apps", "icon": "grid" },
+    { "type": "hdmi", "title": "Console", "port": 1, "icon": "gamepad" },
+    { "type": "settings", "title": "Settings", "icon": "gear" }
+  ],
+  "colors": {
+    "ink": "#220B33", "deep": "#8A1F4D", "electric": "#FF6A3D", "sky": "#FFC56B", "red": "#FF3D5A",
+    "edge": "#FFC56B", "glow": "#FFE08A", "shadow": "#4A1238", "iconInk": "#220B33", "iconAccent": "#FF6A3D"
+  },
+  "background": { "image": "background/sunset.webp", "daylight": false, "bubbles": false, "rays": 0 },
+  "badge": { "x": 1450, "y": 500, "width": 200, "height": 200, "slope": 0 },
+  "clock": { "time": "h:mm", "weekday": "EEEE", "date": "MMMM d", "moon": false },
+  "fonts": { "capitals": false }
+}

@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release builds are signed with your key if these variables are set, otherwise with the debug key.
+def keystore = System.getenv('KEYSTORE')
+
+android {
+    namespace 'tv.glubina.home'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'tv.glubina.home'
+        minSdk 26
+        targetSdk 29
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (keystore) {
+            own {
+                storeFile file(keystore)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystore ? signingConfigs.own : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        encoding 'UTF-8'
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
