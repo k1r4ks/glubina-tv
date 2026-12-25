@@ -1,5 +1,5 @@
 # Installs Glubina TV over the network and makes it the home screen.
-#   powershell -ExecutionPolicy Bypass -File install\install.ps1 192.168.1.50 glubina-tv.apk
+#   powershell -ExecutionPolicy Bypass -File install\install.ps1 192.168.1.50 download\glubina-tv.apk
 #   ... install.ps1 192.168.1.50 -Theme examples\sunset     copy your config, pictures, sounds
 #   ... install.ps1 192.168.1.50 -Undo                      bring the previous home screen back
 # Needs adb from the Android platform tools and network debugging switched on in the TV.

@@ -4,10 +4,6 @@ A home screen for Android TV: a big slanted menu over a living underwater scene.
 
 ![The menu in motion](docs/demo.webp)
 
-[![Watch the video review, 24 seconds](docs/review.webp)](docs/review.mp4)
-
-*A 24 second review with sound, click to watch. It shows an early prototype with a Russian menu and other icons; the menu here is in English.*
-
 - **Quick to use.** Up and Down leaf through the menu, OK opens, Back returns. Fast presses are never queued.
 - **HDMI inputs, apps and TV settings** in one list. Hold OK on an input to give it another port, hold OK on an app to open its system page.
 - **A living background** drawn by the graphics chip: water, light rays, hair, bubbles. It follows the time of day.
@@ -27,15 +23,15 @@ A home screen for Android TV: a big slanted menu over a living underwater scene.
 You need a TV or a box with Android TV 8 or newer, a computer in the same network and `adb` from the [Android platform tools](https://developer.android.com/tools/releases/platform-tools).
 
 1. On the TV open Settings, About, and press OK on "Build" seven times. Then switch on network (or USB) debugging in Developer options.
-2. Download `glubina-tv.apk` from [Releases](https://github.com/k1r4ks/glubina-tv/releases/latest).
+2. [Download the project](https://github.com/k1r4ks/glubina-tv/archive/refs/heads/main.zip), unpack it and open a terminal in its folder. The ready app is inside, `download/glubina-tv.apk`. You can also [take the app alone](https://github.com/k1r4ks/glubina-tv/raw/main/download/glubina-tv.apk) (1.3 MB).
 3. Run the installer with the address of your TV. The first time the TV asks for permission, allow it.
 
 ```bash
-install/install.sh 192.168.1.50 glubina-tv.apk
+install/install.sh 192.168.1.50 download/glubina-tv.apk
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File install\install.ps1 192.168.1.50 glubina-tv.apk
+powershell -ExecutionPolicy Bypass -File install\install.ps1 192.168.1.50 download\glubina-tv.apk
 ```
 
 The installer remembers your current home screen. To go back, run it with `--undo` (`-Undo` in PowerShell). When you are done, switch debugging off.
@@ -83,6 +79,7 @@ GitHub builds the APK on every push, see the Actions tab. For updates to install
 | `app/src/main/assets` | config, background, icons, fonts, sounds, shaders |
 | `app/src/main/java/tv/glubina/home` | the code |
 | `docs` | how to customise, pictures for this page |
+| `download` | the ready app, version 1.0.0 |
 | `examples` | ready themes |
 | `install` | installers for Windows, macOS and Linux |
 | `preview` | the same menu in a browser |

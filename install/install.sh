@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Glubina TV over the network and makes it the home screen.
-#   install/install.sh 192.168.1.50 glubina-tv.apk
+#   install/install.sh 192.168.1.50 download/glubina-tv.apk
 #   install/install.sh 192.168.1.50 --theme examples/sunset   copy your config, pictures, sounds
 #   install/install.sh 192.168.1.50 --undo                    bring the previous home screen back
 # Needs adb from the Android platform tools and network debugging switched on in the TV.
